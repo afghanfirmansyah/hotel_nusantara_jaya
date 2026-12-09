@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4b2b16">
+  <title>Login | Hotel Nusantara Jaya</title>
+  <style>
+    :root {
+      --gold: #c18a2b;
+      --gold-light: #f4d48a;
+      --brown: #4b2b16;
+      --cream: #fff8ed;
+      --ink: #35271f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255,220,153,.55), transparent 34%),
+        linear-gradient(115deg, rgba(35,19,10,.78), rgba(89,49,22,.55)),
+        repeating-linear-gradient(90deg, #6c4529 0 5%, #422819 5% 6%, #8a6039 6% 10%);
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(255,220,155,.18), transparent 24%, transparent 75%, rgba(20,10,4,.5)),
+        radial-gradient(ellipse at 12% 70%, rgba(55,103,49,.5), transparent 17%),
+        radial-gradient(ellipse at 90% 67%, rgba(50,100,48,.42), transparent 18%);
+    }
+    .page {
+      width: min(100%, 480px);
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+    .brand { margin: 0 auto 25px; }
+    .monogram {
+      width: 116px;
+      height: 92px;
+      margin: 0 auto 10px;
+      color: var(--gold-light);
+      font-size: 76px;
+      line-height: 1;
+      font-weight: bold;
+      letter-spacing: -12px;
+      text-shadow: 0 4px 18px rgba(0,0,0,.45);
+      position: relative;
+    }
+    .monogram::after {
+      content: "★";
+      position: absolute;
+      top: -7px;
+      right: 0;
+      font-size: 25px;
+      letter-spacing: 0;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(27px, 7vw, 38px);
+      line-height: 1.04;
+      letter-spacing: 1.5px;
+      text-shadow: 0 3px 12px rgba(0,0,0,.55);
+    }
+    .tagline {
+      margin: 13px 0 0;
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      font-style: italic;
+      color: #ffedc8;
+    }
+    .tagline::before, .tagline::after {
+      content: "";
+      display: inline-block;
+      width: 34px;
+      height: 1px;
+      background: var(--gold-light);
+      vertical-align: middle;
+      margin: 0 9px;
+    }
+    .login-card {
+      padding: 27px 24px 24px;
+      border: 2px solid rgba(255,220,153,.95);
+      border-radius: 34px;
+      background: linear-gradient(145deg, rgba(255,250,241,.94), rgba(246,226,202,.91));
+      box-shadow: 0 18px 55px rgba(20,10,4,.38), inset 0 0 0 1px rgba(255,255,255,.8);
+      color: var(--ink);
+      backdrop-filter: blur(10px);
+    }
+    .field {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+      min-height: 58px;
+      margin: 0 0 15px;
+      padding: 0 16px;
+      border: 1px solid #d8c9b8;
+      border-radius: 22px;
+      background: rgba(255,255,255,.78);
+      box-shadow: inset 0 1px 3px rgba(70,40,20,.08);
+    }
+    .field .symbol {
+      color: #594638;
+      font-family: Arial, sans-serif;
+      font-size: 22px;
+      width: 25px;
+    }
+    .field input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font: 17px Arial, sans-serif;
+      padding: 15px 0;
+    }
+    .field input::placeholder { color: #81756d; opacity: 1; }
+    .toggle {
+      border: 0;
+      background: transparent;
+      color: #594638;
+      font-size: 19px;
+      cursor: pointer;
+      padding: 8px 0 8px 8px;
+    }
+    .login-button {
+      width: 100%;
+      min-height: 62px;
+      border: 0;
+      border-radius: 22px;
+      margin-top: 3px;
+      background: linear-gradient(110deg, #a86c16, #e0a735 52%, #a96c18);
+      color: white;
+      font: bold 21px Arial, sans-serif;
+      box-shadow: 0 5px 0 #87530f, 0 10px 20px rgba(111,68,14,.2);
+      cursor: pointer;
+      transition: transform .15s, filter .15s;
+    }
+    .login-button:hover { filter: brightness(1.06); }
+    .login-button:active { transform: translateY(3px); box-shadow: 0 2px 0 #87530f; }
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 25px 5px 18px;
+      color: #30251e;
+      font: 16px Arial, sans-serif;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: #9f8d7c;
+    }
+    .home-link {
+      color: #39291e;
+      text-decoration: none;
+      font: 16px Arial, sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .home-link:hover { text-decoration: underline; }
+    .message {
+      min-height: 22px;
+      margin: 14px 0 0;
+      font: 13px Arial, sans-serif;
+      color: #74490f;
+    }
+    footer {
+      margin-top: 22px;
+      color: rgba(255,240,215,.8);
+      font: 11px Arial, sans-serif;
+      text-shadow: 0 2px 5px #28170c;
+    }
+    @media (max-width: 380px) {
+      body { padding: 20px 12px; }
+      .login-card { padding: 22px 17px 20px; border-radius: 28px; }
+      .field { min-height: 54px; border-radius: 18px; }
+      .tagline::before, .tagline::after { width: 19px; margin: 0 5px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="brand">
+      <div class="monogram" aria-hidden="true">NJ</div>
+      <h1>HOTEL<br>NUSANTARA JAYA</h1>
+      <p class="tagline">Menginap Nyaman, Pelayanan Prima</p>
+    </header>
+
+    <section class="login-card" aria-label="Form login">
+      <form id="loginForm">
+        <label class="field">
+          <span class="symbol" aria-hidden="true">♟</span>
+          <input type="text" id="username" name="username" placeholder="Username" autocomplete="username" required>
+        </label>
+        <label class="field">
+          <span class="symbol" aria-hidden="true">▣</span>
+          <input type="password" id="password" name="password" placeholder="Password" autocomplete="current-password" required>
+          <button class="toggle" type="button" id="togglePassword" aria-label="Tampilkan password">◉</button>
+        </label>
+        <button class="login-button" type="submit">⇥ &nbsp; Login</button>
+      </form>
+      <div class="divider">atau</div>
+      <a class="home-link" href="index.html"><span aria-hidden="true">⌂</span> Kembali ke Beranda</a>
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+    </section>
+    <footer>© <span id="year"></span> Hotel Nusantara Jaya</footer>
+  </main>
+
+  <script>
+    const passwordInput = document.getElementById('password');
+    const toggleButton = document.getElementById('togglePassword');
+    const loginForm = document.getElementById('loginForm');
+    const message = document.getElementById('message');
+
+    toggleButton.addEventListener('click', () => {
+      const show = passwordInput.type === 'password';
+      passwordInput.type = show ? 'text' : 'password';
+      toggleButton.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+      toggleButton.textContent = show ? '◎' : '◉';
+    });
+
+    loginForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      if (!username || !passwordInput.value) {
+        message.textContent = 'Username dan password harus diisi.';
+        return;
+      }
+      message.textContent = 'Form berhasil diisi. Hubungkan halaman ini ke sistem autentikasi untuk proses login.';
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
